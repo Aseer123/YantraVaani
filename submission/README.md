@@ -10,5 +10,5 @@
 | Link | Status |
 |---|---|
 | Public GitHub repository | https://github.com/Aseer123/YantraVaani |
-| Working prototype | Not deployed yet. Deploy with section 6 of the main README and paste the Cloud Run URL. |
+| Working prototype | https://yantravaani-387135210603.asia-south1.run.app (Google Cloud Run, asia-south1) |
 | Demo video (1–2 min) | Not recorded yet. Record the two-act demo from section 3 of the main README. |
