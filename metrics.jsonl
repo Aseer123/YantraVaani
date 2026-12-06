@@ -1,0 +1,11 @@
+{"time": "2026-12-06T13:20:35", "model": "gemini-2.5-flash-native-audio-preview-12-2025", "kind": "ttfa_ms", "ms": 276, "noise_dbfs": -69, "sim_noise": true}
+{"time": "2026-12-06T13:21:30", "model": "gemini-2.5-flash-native-audio-preview-12-2025", "kind": "barge_ms", "ms": 35656, "noise_dbfs": -70, "sim_noise": true}
+{"time": "2026-12-06T13:21:34", "model": "gemini-2.5-flash-native-audio-preview-12-2025", "kind": "ttfa_ms", "ms": 7, "noise_dbfs": -68, "sim_noise": true}
+{"time": "2026-12-06T13:21:34", "model": "gemini-2.5-flash-native-audio-preview-12-2025", "kind": "ttfa_ms", "ms": 53, "noise_dbfs": -68, "sim_noise": true}
+{"time": "2026-12-06T13:21:34", "model": "gemini-2.5-flash-native-audio-preview-12-2025", "kind": "ttfa_ms", "ms": 14, "noise_dbfs": -68, "sim_noise": true}
+{"time": "2026-12-06T13:21:34", "model": "gemini-2.5-flash-native-audio-preview-12-2025", "kind": "ttfa_ms", "ms": 6, "noise_dbfs": -68, "sim_noise": true}
+{"time": "2026-12-06T13:22:15", "model": "gemini-2.5-flash-native-audio-preview-12-2025", "kind": "ttfa_ms", "ms": 1044, "noise_dbfs": -74, "sim_noise": true}
+{"time": "2026-12-06T13:22:46", "model": "gemini-2.5-flash-native-audio-preview-12-2025", "kind": "ttfa_ms", "ms": 400, "noise_dbfs": -68, "sim_noise": true}
+{"time": "2026-12-06T18:30:59", "model": "gemini-2.5-flash-native-audio-preview-12-2025", "kind": "ttfa_ms", "ms": 4741, "noise_dbfs": -100, "sim_noise": true}
+{"time": "2026-12-06T18:31:37", "model": "gemini-2.5-flash-native-audio-preview-12-2025", "kind": "ttfa_ms", "ms": 4289, "noise_dbfs": -99, "sim_noise": true}
+{"time": "2026-12-06T18:32:30", "model": "gemini-2.5-flash-native-audio-preview-12-2025", "kind": "ttfa_ms", "ms": 23405, "noise_dbfs": -92, "sim_noise": true}

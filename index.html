@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YantraVaani Prototype</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>YantraVaani <small>voice copilot prototype · Challenge 1</small></h1>
+  <div id="status">idle</div>
+</header>
+<main>
+  <section id="field">
+    <div class="card controls">
+      <button id="mic">Start talking</button>
+      <button id="hold" hidden>Hold to talk (Space)</button>
+      <label>Role
+        <select id="role">
+          <option value="technician">Technician</option>
+          <option value="supervisor">Supervisor</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="denoise" checked> RNNoise</label>
+      <label><input type="checkbox" id="ptt"> Push-to-talk</label>
+      <label><input type="checkbox" id="noise"> Simulate factory noise</label>
+      <span class="empty">Use headphones so the agent does not hear itself.</span>
+    </div>
+    <div class="card hud">
+      <div><b id="ttfa">–</b><span>Response latency</span><span id="ttfa_median"></span></div>
+      <div><b id="barge">–</b><span>Barge-in halt</span><span id="barge_median"></span></div>
+      <div><b id="retrieval">–</b><span>Retrieval</span><span id="retrieval_median"></span></div>
+      <div><b id="cost">₹0.00</b><span>Session cost (estimate at the ₹5 per 2.5 min target)</span></div>
+      <div class="badges"><span id="snr" class="badge">SNR –</span><span id="ambient" class="badge">ambient – dBFS</span></div>
+    </div>
+    <div class="card"><h2>Conversation</h2><div id="chat"></div></div>
+    <div class="card"><h2>Spoken read-back gate</h2><div id="gate" class="gate idle">No action pending.</div></div>
+  </section>
+  <section id="ops">
+    <div class="card"><h2>Proof cards</h2><div id="proofs"></div></div>
+    <div class="card"><h2>ERP stock and assets</h2><table id="stock"></table><div id="assets"></div></div>
+    <div class="card"><h2>CMMS work orders</h2><div id="workorders"></div></div>
+    <div class="card"><h2>KB drafts and shift handover</h2><div id="drafts"></div></div>
+    <div class="card"><h2>Audit log</h2><div id="audit"></div></div>
+    <div class="card"><button id="reset" class="secondary">Reset demo data</button></div>
+  </section>
+</main>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>
