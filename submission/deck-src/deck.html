@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>YantraVaani · Team UniSolve</title>
+<style>
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif; color: #0f172a; }
+.slide { width: 1280px; height: 720px; padding: 56px 72px; position: relative; overflow: hidden; page-break-after: always; background: #f8fafc; display: flex; flex-direction: column; }
+.slide:last-child { page-break-after: auto; }
+.dark { background: #0b1d3a; color: #e2e8f0; }
+.kicker { font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: #ea7a1f; font-weight: 700; margin-bottom: 10px; }
+h1 { font-size: 64px; line-height: 1.05; letter-spacing: -.02em; }
+h2 { font-size: 38px; line-height: 1.15; letter-spacing: -.01em; margin-bottom: 26px; max-width: 1050px; }
+p, li { font-size: 21px; line-height: 1.45; }
+ul { list-style: none; }
+li { padding-left: 26px; position: relative; margin-bottom: 12px; }
+li::before { content: ""; position: absolute; left: 0; top: 12px; width: 10px; height: 10px; border-radius: 2px; background: #ea7a1f; }
+.muted { color: #64748b; }
+.dark .muted { color: #94a3b8; }
+.foot { position: absolute; bottom: 26px; left: 72px; right: 72px; font-size: 13px; color: #94a3b8; display: flex; justify-content: space-between; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; flex: 1; }
+.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px 24px; }
+.card h3 { font-size: 20px; margin-bottom: 8px; }
+.card p { font-size: 17px; line-height: 1.45; color: #334155; }
+.num { font-size: 34px; font-weight: 800; color: #1d4ed8; letter-spacing: -.02em; }
+.tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: #e0e7ff; color: #3730a3; margin-right: 6px; }
+.tag.ok { background: #dcfce7; color: #166534; } .tag.warn { background: #fef3c7; color: #92400e; } .tag.no { background: #fee2e2; color: #991b1b; }
+.shot { border-radius: 12px; border: 1px solid #cbd5e1; box-shadow: 0 10px 30px rgba(15,23,42,.12); overflow: hidden; background: #fff; }
+.shot img { display: block; width: 100%; }
+.quote { font-size: 26px; font-style: italic; line-height: 1.4; color: #fbbf24; }
+/* architecture */
+.arch { display: grid; grid-template-columns: 240px 84px 290px 50px 1fr; align-items: center; gap: 0; margin-top: 6px; }
+.box { background: #fff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 16px 18px; }
+.box h4 { font-size: 18px; margin-bottom: 6px; }
+.box div { font-size: 15px; color: #475569; line-height: 1.45; }
+.box.g { border-color: #1d4ed8; } .box.o { border-color: #ea7a1f; }
+.arrow { text-align: center; font-size: 30px; color: #64748b; }
+.arrow small { display: block; font-size: 11px; letter-spacing: .05em; }
+.stack > .box { margin-bottom: 12px; } .stack > .box:last-child { margin-bottom: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 17px; }
+td, th { text-align: left; padding: 9px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+th { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: #64748b; }
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.step { background: #fff; border-radius: 12px; border-top: 5px solid #1d4ed8; padding: 18px; }
+.step b { display: block; font-size: 14px; color: #1d4ed8; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+.step p { font-size: 16px; color: #334155; line-height: 1.45; }
+.step i { display: block; font-size: 15px; color: #0f172a; margin-top: 8px; }
+</style></head><body>
+
+<!-- 1 Title -->
+<section class="slide dark" style="justify-content:center">
+  <div class="kicker">Build with Google Gemini 2026 · Challenge 1 · Team UniSolve</div>
+  <h1>YantraVaani</h1>
+  <p style="font-size:30px;margin-top:14px;color:#cbd5e1;max-width:950px">A hands-free, vernacular voice copilot for Indian plant-floor maintenance technicians, built on the Gemini Live API.</p>
+  <p class="muted" style="margin-top:40px;font-size:19px">Speak Hinglish or Tenglish → cited answer from five plant systems → spoken read-back → work order and spare part reserved → field fix saved for the next shift.</p>
+  <div class="foot"><span>github.com/Aseer123/YantraVaani</span><span>Prototype deck · December 2026</span></div>
+</section>
+
+<!-- 2 Problem -->
+<section class="slide">
+  <div class="kicker">The problem</div>
+  <h2>The person fixing the machine has the least access to what the plant knows</h2>
+  <div class="cols">
+    <ul>
+      <li><b>Hands busy, gloves on, 80+ dB noise.</b> Typing into a CMMS or searching a PDF manual at the machine is not realistic.</li>
+      <li><b>Answers are scattered across five systems:</b> OEM SOPs, past CMMS tickets, engineering advisories, shift chat logs and live ERP stock.</li>
+      <li><b>Tools are in English;</b> technicians think and talk in Hindi, Telugu and mixed code (Hinglish, Tenglish).</li>
+      <li><b>Tribal knowledge leaves with the shift.</b> The fix that worked at 3 a.m. lives in one person's head.</li>
+    </ul>
+    <div class="card" style="align-self:start">
+      <h3>Who it helps</h3>
+      <p style="margin-bottom:12px"><b>Maintenance technicians and shift operators</b> — get the right, cited procedure in their own language without leaving the machine.</p>
+      <p style="margin-bottom:12px"><b>Supervisors</b> — every action is read back, confirmed and audited; field fixes arrive as drafts they approve.</p>
+      <p><b>Plant managers</b> — less downtime waiting for the right person, part or document.</p>
+    </div>
+  </div>
+  <div class="foot"><span>YantraVaani · Team UniSolve</span><span>2</span></div>
+</section>
+
+<!-- 3 Solution -->
+<section class="slide">
+  <div class="kicker">What the prototype does</div>
+  <h2>One spoken conversation, from fault to fix to handover</h2>
+  <div class="flow">
+    <div class="step"><b>1 · Ask</b><p>Technician speaks naturally in Hinglish or Tenglish. Browser-side RNNoise and push-to-talk handle shop-floor noise.</p><i>“Press 4B pe ERR-402 aa raha hai, pressure drop ho raha hai…”</i></div>
+    <div class="step"><b>2 · Answer with proof</b><p>Agent searches SOPs, tickets, advisories, shift logs and live ERP stock, answers by voice and shows English proof cards.</p><i>SOP-M14 · Ticket #418 · Advisory-2026-09 · Shift-A · [ERP]</i></div>
+    <div class="step" style="border-color:#ea7a1f"><b style="color:#ea7a1f">3 · Act, only after “yes”</b><p>It reads the work order back aloud. Nothing is written until the technician confirms.</p><i>“Haan, confirm karo” → WO-2026-109 · SKU-209: 3 → 2</i></div>
+    <div class="step" style="border-color:#16a34a"><b style="color:#16a34a">4 · Capture the fix</b><p>The spoken fix becomes a bilingual KB draft and next-shift handover card, pending supervisor approval.</p><i>KB-DRAFT-042 · Pending Supervisor Verification</i></div>
+  </div>
+  <p class="muted" style="margin-top:28px;font-size:18px">The technician can interrupt at any time (“Ruko, Bay A band hai…”); playback stops and the agent re-plans. Every tool call and write lands in an append-only audit log.</p>
+  <div class="foot"><span>YantraVaani · Team UniSolve</span><span>3</span></div>
+</section>
+
+<!-- 4 Screenshot: gate -->
+<section class="slide" style="padding-bottom:30px">
+  <div class="kicker">The prototype · Act 1</div>
+  <div style="display:grid;grid-template-columns:360px 1fr;gap:34px;flex:1;min-height:0">
+    <div>
+      <h2 style="font-size:32px">Cited answer, then a spoken read-back gate</h2>
+      <ul>
+        <li style="font-size:18px">Proof cards show exactly which documents the answer came from.</li>
+        <li style="font-size:18px">SKU-204 is out of stock in Bay A; the advisory approves SKU-209, and ERP shows 3 in Bay C.</li>
+        <li style="font-size:18px">The write is <b>staged</b>, not executed. The amber card waits for the spoken “yes”.</li>
+      </ul>
+    </div>
+    <div class="shot" style="align-self:start"><img src="ui_waiting.jpg"></div>
+  </div>
+  <p class="muted" style="font-size:12px;margin-top:6px">Screenshot of the running UI. Proof cards and the gate are real tool output from the prototype's backend; conversation lines are the demo script, shown for illustration.</p>
+</section>
+
+<!-- 5 Screenshot: after -->
+<section class="slide" style="padding-bottom:30px">
+  <div class="kicker">The prototype · Act 1 → Act 2</div>
+  <div style="display:grid;grid-template-columns:360px 1fr;gap:34px;flex:1;min-height:0">
+    <div>
+      <h2 style="font-size:32px">Confirmed, executed, audited, handed over</h2>
+      <ul>
+        <li style="font-size:18px">WO-2026-109 opens as P1; SKU-209 in Bay C drops 3 → 2.</li>
+        <li style="font-size:18px">A Telugu-English field note becomes KB-DRAFT-042 with an English summary, routed to Shift-B.</li>
+        <li style="font-size:18px">Only a Supervisor can approve it; only approved drafts become searchable.</li>
+        <li style="font-size:18px">Every action is in the audit log.</li>
+      </ul>
+    </div>
+    <div class="shot" style="align-self:start;height:600px"><img src="ui_done.jpg" style="margin-top:-6px"></div>
+  </div>
+</section>
+
+<!-- 6 Architecture -->
+<section class="slide">
+  <div class="kicker">How it is built</div>
+  <h2>Native audio in, governed tools behind it</h2>
+  <div class="arch">
+    <div class="stack">
+      <div class="box"><h4>Browser (field UI)</h4><div>AudioWorklet capture, 16 kHz PCM up / 24 kHz down<br>RNNoise WASM noise suppression<br>Tuned VAD + push-to-talk<br>Instant playback flush on barge-in</div></div>
+      <div class="box"><h4>Ops console</h4><div>Proof cards, ERP stock, work orders, KB drafts, audit log, latency / SNR / cost HUD</div></div>
+    </div>
+    <div class="arrow">⇄<small>WebSocket</small></div>
+    <div class="box o"><h4>FastAPI gateway</h4><div>Gemini Live session per user<br>Sliding-window context compression<br><code>goAway</code> session resumption<br>Tool-call cancellation on interrupt<br>Role fixed per session<br>Latency telemetry → metrics.jsonl</div></div>
+    <div class="arrow">⇄</div>
+    <div class="stack">
+      <div class="box g"><h4>Gemini Live API</h4><div>Native audio-to-audio model (gemini-2.5-flash-native-audio, configurable); multilingual speech, barge-in, function calling</div></div>
+      <div class="box"><h4>Four tools</h4><div><span class="tag">READ</span>search_enterprise_knowledge · query_erp_inventory_and_assets<br><span class="tag warn">WRITE</span>execute_cmms_erp_action (two-step)<br><span class="tag ok">DRAFT</span>capture_tribal_knowledge_draft</div></div>
+      <div class="box"><h4>Knowledge + state</h4><div>Hybrid retrieval: gemini-embedding-001 + exact code match (ERR-402, SKU-209) + keywords, role filter <b>before</b> ranking · SQLite plant DB + append-only audit</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Python 3.12 · FastAPI · google-genai SDK · vanilla JS modules · Dockerfile for Cloud Run (asia-south1)</span><span>6</span></div>
+</section>
+
+<!-- 7 Safety -->
+<section class="slide">
+  <div class="kicker">Trust and governance</div>
+  <h2>A voice agent that touches the ERP has to be hard to fool</h2>
+  <div class="cols3">
+    <div class="card"><h3>Two-step write gate</h3><p>The first call only stages the order and returns read-back text plus a one-time <code>pending_id</code>. Stock is re-checked on confirm. Without that id, nothing is written. Tested: zero unconfirmed writes.</p></div>
+    <div class="card"><h3>Access control before ranking</h3><p>Documents the role cannot see (e.g. the supervisor-only Q3 cost report) are filtered out <i>before</i> search, so they never reach the model and can't leak into a spoken answer.</p></div>
+    <div class="card"><h3>Supervisor-gated knowledge</h3><p>Field fixes are saved as <i>Pending Supervisor Verification</i>. Technicians cannot approve. Unapproved drafts are never used to answer questions.</p></div>
+    <div class="card"><h3>Cited, not invented</h3><p>Answers point at document IDs shown on screen, so a technician or auditor can check the source at a glance.</p></div>
+    <div class="card"><h3>Append-only audit</h3><p>Every staged action, executed order, reservation, draft and approval is logged with a timestamp.</p></div>
+    <div class="card"><h3>Built for noise</h3><p>RNNoise in the browser, tuned voice detection, and a push-to-talk override (button or Space bar) for the loudest bays.</p></div>
+  </div>
+  <div class="foot"><span>YantraVaani · Team UniSolve</span><span>7</span></div>
+</section>
+
+<!-- 8 Build journey -->
+<section class="slide">
+  <div class="kicker">Build journey</div>
+  <h2>What changed between the plan and the working prototype</h2>
+  <table>
+    <tr><th style="width:30%">We planned</th><th style="width:34%">We hit</th><th>So we built</th></tr>
+    <tr><td>Semantic search over manuals</td><td>Embeddings alone are unreliable on exact codes like ERR-402, SKU-204 and SKU-209</td><td>Hybrid retrieval: exact code match + keywords + gemini-embedding-001</td></tr>
+    <tr><td>Agent framework (ADK) orchestration</td><td>Needed direct control of resumption, compression and cancelling tool calls on barge-in</td><td>A thin FastAPI gateway on the google-genai SDK</td></tr>
+    <tr><td>One-shot “do it” tool</td><td>A mis-heard word in a noisy bay could reserve the wrong part</td><td>Stage → read back → confirm with a one-time pending id</td></tr>
+    <tr><td>A newer Live model ID from early docs</td><td>It could not be verified; the wrong ID fails the WebSocket handshake</td><td>Model set by <code>GEMINI_LIVE_MODEL</code>; API version pinned</td></tr>
+    <tr><td>Always-on voice detection</td><td>The agent heard itself and machine noise and interrupted itself</td><td>RNNoise WASM, tuned VAD, push-to-talk, noise simulator, headphones</td></tr>
+    <tr><td>Firestore / BigQuery / Pub/Sub</td><td>Too much infrastructure to prove the core loop in time</td><td>SQLite with the same schemas + audit log; cloud services are next</td></tr>
+  </table>
+  <div class="foot"><span>YantraVaani · Team UniSolve</span><span>8</span></div>
+</section>
+
+<!-- 9 Evidence -->
+<section class="slide">
+  <div class="kicker">What we measured, honestly</div>
+  <h2>The loop works end to end; latency is the next battle</h2>
+  <div class="cols">
+    <div>
+      <div class="cols3" style="grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px">
+        <div class="card"><div class="num">4 / 4</div><p>automated test suites pass (store, tools, gateway, telemetry) — no API key needed</p></div>
+        <div class="card"><div class="num">0</div><p>writes without spoken confirmation in tests</p></div>
+        <div class="card"><div class="num">276–1,044 ms</div><p>response latency in our first live voice session (simulated noise)</p></div>
+        <div class="card"><div class="num">4.3–4.7 s</div><p>response latency in a later session — far off our target</p></div>
+      </div>
+    </div>
+    <div>
+      <table>
+        <tr><th>Item</th><th>Status</th></tr>
+        <tr><td>Two-act demo flow</td><td><span class="tag ok">working</span></td></tr>
+        <tr><td>Hybrid, role-filtered retrieval</td><td><span class="tag ok">working</span></td></tr>
+        <tr><td>Read-back gate, KB drafts, audit</td><td><span class="tag ok">working</span></td></tr>
+        <tr><td>Sub-750 ms response, sub-150 ms barge-in</td><td><span class="tag warn">target, not yet met</span></td></tr>
+        <tr><td>Semantic threshold tuning</td><td><span class="tag warn">untuned</span></td></tr>
+        <tr><td>Cloud Run deploy in Mumbai</td><td><span class="tag warn">Dockerfile + steps ready</span></td></tr>
+        <tr><td>Real 85 dB plant test</td><td><span class="tag no">not yet</span></td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span>Latency measured in the browser, end of speech to first agent audio, incl. network. Cost ticker is an estimate at a ₹5 per 2.5-min target.</span><span>9</span></div>
+</section>
+
+<!-- 10 Next -->
+<section class="slide dark">
+  <div class="kicker">Next steps</div>
+  <h2 style="color:#fff">From a working demo to a pilot on one line</h2>
+  <div class="cols">
+    <ul>
+      <li>Deploy on Cloud Run in asia-south1 with Vertex AI for data residency.</li>
+      <li>Move state to Firestore / Cloud SQL and the audit log to BigQuery.</li>
+      <li>Bring latency down: non-blocking reads, warm instances, shorter prompts.</li>
+      <li>Connect a real CMMS and ERP through their APIs.</li>
+      <li>Pilot with one maintenance crew; measure with a sound meter at the machine.</li>
+    </ul>
+    <div style="align-self:center">
+      <p class="quote">“Press 4B lo silicone grease apply chesthe pressure stabilize ayyindi, KB lo save cheyyi.”</p>
+      <p class="muted" style="margin-top:14px">One sentence at the end of a shift becomes knowledge the next shift can use — after a supervisor says it's right.</p>
+    </div>
+  </div>
+  <div class="foot"><span>github.com/Aseer123/YantraVaani</span><span>Team UniSolve · thank you</span></div>
+</section>
+
+</body></html>
